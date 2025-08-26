@@ -2,7 +2,8 @@
   (:require [io.pedestal.http :as http]
             [clojure.data.json :as json]
             [environ.core :refer [env]]
-            [dudelson.shortcakeapi.db :as db]))
+            [dudelson.shortcakeapi.db :as db])
+  (:gen-class))
 
 (defn hello-world [_]
   {:status 200 :body "Hello, world!"})
@@ -39,7 +40,7 @@
    ::http/join? false
    ::http/port  (Integer. (or (env :port) 5679))})
 
-(defn -main []
+(defn -main [& args]
   (db/init)
   (println "db initialized successfully")
   ;;(println (db/status))
