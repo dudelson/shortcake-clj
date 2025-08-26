@@ -1,2 +1,5 @@
 dev:
-  clojure -M:run-m
+  clojure -M:dev
+
+repl:
+  clojure -M:test/env:repl/reloaded

@@ -2,9 +2,11 @@
   (:refer-clojure :exclude [test])
   (:require [clojure.tools.build.api :as b]))
 
-(def lib 'net.clojars.practicalli/playground)
+;; `lib` becomes the path of the jarfile and will need to be referenced
+;; from the Dockerfile
+(def lib 'dudelson/shortcakeapi)
 (def version "0.1.0-SNAPSHOT")
-(def main 'practicalli.playground)
+(def main 'dudelson.shortcakeapi.core)
 (def class-dir "target/classes")
 
 (defn test "Run all the tests." [opts]
@@ -26,8 +28,7 @@
          :src-dirs ["src"]
          :ns-compile [main]))
 
-(defn ci "Run the CI pipeline of tests (and build the uberjar)." [opts]
-  (test opts)
+(defn uberjar [opts]
   (b/delete {:path "target"})
   (let [opts (uber-opts opts)]
     (println "\nCopying source...")
@@ -35,5 +36,9 @@
     (println (str "\nCompiling " main "..."))
     (b/compile-clj opts)
     (println "\nBuilding JAR...")
-    (b/uber opts))
+    (b/uber opts)))
+
+(defn ci "Run the CI pipeline of tests (and build the uberjar)." [opts]
+  (test opts)
+  (uberjar opts)
   opts)

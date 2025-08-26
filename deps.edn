@@ -1,18 +1,21 @@
 {:paths ["src" "resources"]
  :deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        org.clojure/data.json {:mvn/version "2.5.1"}
         io.pedestal/pedestal.service {:mvn/version "0.5.9"}
         io.pedestal/pedestal.route {:mvn/version "0.5.9"}
         io.pedestal/pedestal.immutant {:mvn/version "0.5.9"}
+        com.xtdb/xtdb-core {:mvn/version "2.0.0"}
+        com.xtdb/xtdb-api {:mvn/version "2.0.0"}
         org.slf4j/slf4j-simple {:mvn/version "1.7.32"}
         environ/environ {:mvn/version "1.2.0"}}
 
  :aliases
- {:run-m {:main-opts ["-m" "dudelson.shortcakeapi.core"]}
-  :run-x {:ns-default dudelson.shortcakeapi.core
-          :exec-fn main}
-
-  :build {:deps {io.github.clojure/tools.build
-                 {:mvn/version "0.10.5"}}
+ {:dev {:main-opts ["-m" "dudelson.shortcakeapi.core"]
+        ;; these are for xtdb in-memory node
+        ;; see https://docs.xtdb.com/drivers/clojure.html#clojure-api
+        :jvm-opts ["--add-opens=java.base/java.nio=ALL-UNNAMED"
+                   "-Dio.netty.tryReflectionSetAccessible=true"]}
+  :build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.5"}}
           :ns-default build}
   :test {:extra-paths ["test"]
          :extra-deps {org.clojure/test.check {:mvn/version "1.1.1"}
